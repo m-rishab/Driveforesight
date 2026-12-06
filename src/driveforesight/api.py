@@ -68,6 +68,11 @@ class MotionAssessment(BaseModel):
     motion_vector: tuple[float, float] | None
 
 
+class LearnedOverlap(BaseModel):
+    score: float
+    flagged: bool
+
+
 class RoadUser(BaseModel):
     id: int
     box: tuple[float, float, float, float]
@@ -81,6 +86,7 @@ class RoadUser(BaseModel):
     mode_probabilities: list[float]
     mode_entropy: float | None
     assessment: MotionAssessment
+    learned_overlap: LearnedOverlap | None = None
 
 
 class TrackEvent(BaseModel):
@@ -100,6 +106,7 @@ class Frame(BaseModel):
     objects: list[RoadUser]
     road: list[list[list[float]]]
     risk: dict[str, float] | None
+    learned_overlap_available: bool = False
     optical_flow: float | None
     flow_vectors: list[tuple[float, float, float, float]]
     semantic_mask: str | None

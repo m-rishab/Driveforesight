@@ -51,7 +51,7 @@ class DriveForesightNet(nn.Module):
         self.mode_scores = nn.Linear(width, MODES)
         self.collision = nn.Linear(width, 3)
 
-    def forward(self, tracks, observed, image, *, vision=True, interactions=True):
+    def encode_actors(self, tracks, observed, image, *, vision=True, interactions=True):
         batch, time, actors, _ = tracks.shape
         frame = self.objects(tracks).reshape(batch * time, actors, -1)
         padding = ~observed.reshape(batch * time, actors)
@@ -68,6 +68,13 @@ class DriveForesightNet(nn.Module):
         encoded = encoded.reshape(batch, actors, -1)
         if vision:
             encoded = encoded + self.vision(image)[:, None]
+        return encoded
+
+    def forward(self, tracks, observed, image, *, vision=True, interactions=True):
+        encoded = self.encode_actors(
+            tracks, observed, image, vision=vision, interactions=interactions
+        )
+        batch, actors, _ = encoded.shape
         coefficients = self.paths(encoded).reshape(batch, actors, MODES, 2, 2)
         time = self.forecast_time[None, None, None, :, None]
         current = tracks[:, -1, :, None, None, :2]

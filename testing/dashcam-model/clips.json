@@ -1,0 +1,52 @@
+{
+  "clips": [
+    {
+      "key": "truck-impact",
+      "recording": "truck-rear-end-2024",
+      "split": "train",
+      "path": "data/raw/real-model/truck-rear-end.mp4",
+      "impact_interval_s": [6.0, 6.2],
+      "boxes": [
+        [4.0, 0.49, 0.49, 0.54, 0.58],
+        [4.4, 0.48, 0.48, 0.54, 0.59],
+        [4.8, 0.47, 0.47, 0.55, 0.62],
+        [5.2, 0.46, 0.46, 0.57, 0.65],
+        [5.6, 0.46, 0.39, 0.64, 0.71],
+        [5.8, 0.39, 0.31, 0.73, 0.82]
+      ]
+    },
+    {
+      "key": "following-traffic",
+      "recording": "annapolis-2026",
+      "split": "train",
+      "path": "testing/local-trajectory/follow-traffic.mp4"
+    },
+    {
+      "key": "lane-change",
+      "recording": "hangrui-2024",
+      "split": "train",
+      "path": "testing/local-trajectory/lane-change.mp4"
+    },
+    {
+      "key": "cut-in-impact",
+      "recording": "van-cut-in-2025",
+      "split": "test",
+      "path": "testing/dashcam-collision.mp4",
+      "impact_interval_s": [3.5, 3.6],
+      "boxes": [
+        [1.6, 0.59, 0.54, 0.72, 0.67],
+        [2.0, 0.59, 0.54, 0.75, 0.70],
+        [2.4, 0.57, 0.52, 0.80, 0.75],
+        [2.8, 0.55, 0.51, 0.87, 0.81],
+        [3.2, 0.52, 0.43, 1.0, 0.86],
+        [3.4, 0.54, 0.42, 1.0, 0.82]
+      ]
+    },
+    {
+      "key": "town-driving",
+      "recording": "kranj-2021",
+      "split": "test",
+      "path": "testing/dashcam-town.mp4"
+    }
+  ]
+}

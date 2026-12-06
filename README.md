@@ -55,4 +55,16 @@ Open [localhost:8000](http://localhost:8000/). Open **Test clip** for the highwa
 
 On the collision sample, the app flagged a possible overlap at **2.4 seconds**, about **1.1 seconds** before the manually marked impact. When playback started with only about half a second before impact, the app missed the warning. Distances are rough estimates. Use the app for reviewing footage and research. [Test notes and results](testing/evaluation/README.md).
 
+### Dashcam-trained model
+
+The experimental model uses recent vehicle tracks and the camera image to look for a possible overlap in the next two seconds. After training it, open **Vehicle details** to see its result beside the existing warning.
+
+```bash
+source .venv/bin/activate
+make train
+python scripts/train_dashcam.py
+```
+
+For Docker, run `docker compose run --rm driveforesight python -m driveforesight.forecast --device cpu`, then `docker compose run --rm driveforesight python scripts/train_dashcam.py` and restart the app. In the separate test clip, the experimental model missed the cut-in crash. [Training clips and comparison](testing/dashcam-model/README.md).
+
 Run `make lint test build` to check the code after local setup. For more detail, see [Docker setup](docs/DEPLOYMENT.md), [the model card](docs/MODEL_CARD.md), and the [data card](docs/DATA_CARD.md).

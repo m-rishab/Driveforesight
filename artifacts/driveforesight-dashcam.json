@@ -1,0 +1,90 @@
+{
+  "seed": 21,
+  "initialization": "synthetic checkpoint",
+  "training_clips": [
+    "truck-impact",
+    "following-traffic",
+    "lane-change"
+  ],
+  "training": {
+    "positive": 10,
+    "negative": 595,
+    "epochs": 28,
+    "loss": [
+      1.2743479013442993,
+      1.090324001652854,
+      0.8887929490634373,
+      0.7081084975174495,
+      0.46252153175217764,
+      0.2985857490982328,
+      0.14344270740236556,
+      0.13850839090134417,
+      0.18989544894014085,
+      0.22788660068597114,
+      0.1098227905375617,
+      0.0539673851536853,
+      0.03752130602619478,
+      0.024946204453174557,
+      0.022254445057894503,
+      0.016840588035328046,
+      0.014212470302092177,
+      0.010837865860334464,
+      0.009399025168802057,
+      0.008277025705735599,
+      0.008286148243184601,
+      0.0071351925975510055,
+      0.006600805624787297,
+      0.006234693939664534,
+      0.005496475379914045,
+      0.0047898326135639635,
+      0.006153696682304144,
+      0.004545695880161864
+    ]
+  },
+  "threshold": 0.5,
+  "horizon_s": 2.0,
+  "learned_vehicle_frame_ap": 0.018711657253284445,
+  "held_out_clips": {
+    "cut-in-impact": {
+      "recording": "van-cut-in-2025",
+      "impact_interval_s": [
+        3.5,
+        3.6
+      ],
+      "positive_vehicle_frames": 7,
+      "negative_vehicle_frames": 0,
+      "negative_frames": 0,
+      "comparison": {
+        "learned": {
+          "first_matched_warning_s": null,
+          "seconds_before_contact": null,
+          "negative_frames_flagged": 0
+        },
+        "existing_rule": {
+          "first_matched_warning_s": 2.4,
+          "seconds_before_contact": 1.1,
+          "negative_frames_flagged": 0
+        }
+      }
+    },
+    "town-driving": {
+      "recording": "kranj-2021",
+      "impact_interval_s": null,
+      "positive_vehicle_frames": 0,
+      "negative_vehicle_frames": 256,
+      "negative_frames": 72,
+      "comparison": {
+        "learned": {
+          "first_matched_warning_s": null,
+          "seconds_before_contact": null,
+          "negative_frames_flagged": 0
+        },
+        "existing_rule": {
+          "first_matched_warning_s": null,
+          "seconds_before_contact": null,
+          "negative_frames_flagged": 4
+        }
+      }
+    }
+  }
+}

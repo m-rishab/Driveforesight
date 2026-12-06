@@ -20,6 +20,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     source .venv/bin/activate && python -m pip install .
 COPY --from=frontend /app/frontend/dist ./frontend/dist
 COPY testing ./testing
+COPY scripts/train_dashcam.py ./scripts/train_dashcam.py
 RUN useradd -u 10001 -m driveforesight \
     && mkdir -p /app/runtime /app/data/raw /app/artifacts \
     && chown driveforesight /app/runtime /app/data/raw /app/artifacts

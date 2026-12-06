@@ -100,10 +100,12 @@ function AssessmentPanel({
   onSelect,
   others,
   ready,
+  learnedAvailable,
 }: {
   actor?: Actor;
   others: Actor[];
   ready: boolean;
+  learnedAvailable: boolean;
   onSelect: (id: number) => void;
 }) {
   return (
@@ -140,6 +142,19 @@ function AssessmentPanel({
             </strong>
             <span>{actor.assessment.reason}</span>
           </div>
+          {learnedAvailable &&
+            ["car", "truck", "bus", "motorcycle"].includes(actor.label) && (
+              <div className="assessment-explanation">
+                <strong>Dashcam model · next 2 s · experimental</strong>
+                <span>
+                  {actor.learned_overlap
+                    ? actor.learned_overlap.flagged
+                      ? "Possible overlap flagged"
+                      : "No flag from model"
+                    : "Model needs more tracking history"}
+                </span>
+              </div>
+            )}
           <div className="assessment-footer">
             <span>
               Distance is approximate. Overlap assumes we continue straight.
@@ -156,6 +171,7 @@ function AssessmentPanel({
                     {item.assessment.overlap === "possible"
                       ? " · possible overlap"
                       : ""}
+                    {item.learned_overlap?.flagged ? " · model flag" : ""}
                   </option>
                 ))}
               </select>
@@ -1140,6 +1156,9 @@ function App() {
                     actor={actor}
                     others={review && actor ? [actor] : inspectorActors}
                     ready={displayedFrame !== null}
+                    learnedAvailable={
+                      displayedFrame?.learned_overlap_available ?? false
+                    }
                     onSelect={setSelected}
                   />
                 </div>

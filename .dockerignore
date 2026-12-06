@@ -11,5 +11,6 @@ frontend/test-results/
 frontend/playwright-report/
 testing/**/*.png
 testing/**/*.json
+!testing/dashcam-model/clips.json
 testing/**/*.md
 **/__pycache__/

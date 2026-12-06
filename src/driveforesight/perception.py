@@ -13,6 +13,12 @@ from scipy.optimize import linear_sum_assignment
 
 from .assessment import assess
 from .assets import ROOT
+from .dashcam_overlap import (
+    OVERLAP_CHECKPOINT,
+    OVERLAP_THRESHOLD,
+    load_overlap,
+    score_tracks,
+)
 from .forecast import CONTEXT, DT, DriveForesightNet
 
 ROAD_USERS = {
@@ -272,6 +278,7 @@ class SharedModels:
     def __init__(self):
         self.lock = Lock()
         self.detector = Detector()
+        self.learned_overlap = load_overlap() if OVERLAP_CHECKPOINT.is_file() else None
         self.forecast = None
         self.segmenter = None
         self.depth = None
@@ -328,9 +335,14 @@ def annotate(frame, packet):
 
 
 class Scene:
-    def __init__(self, models, profile="lite", *, forecast_enabled=True):
+    def __init__(
+        self, models, profile="lite", *, forecast_enabled=True, overlap_enabled=True
+    ):
         self.models = models
         self.forecast_model = models.forecast if forecast_enabled else None
+        self.overlap_model = (
+            getattr(models, "learned_overlap", None) if overlap_enabled else None
+        )
         self.width, self.fps, self.max_objects, self.mask_interval = PROFILES[profile]
         self.tracker = Tracker()
         self.reset()
@@ -398,11 +410,24 @@ class Scene:
                 self.depth_map = png_data(np.rint(small * 255).astype(np.uint8))
                 self.depth_frame = self.index
             objects, risk = self.forecast(tracks, rgb)
+            if self.overlap_model is not None:
+                vehicles = [
+                    track for track in tracks if track.detection.label in MOTOR_VEHICLES
+                ]
+                scores = score_tracks(self.overlap_model, vehicles, self.index, rgb)
+                for item in objects:
+                    score = scores.get(item["id"])
+                    if score is not None:
+                        item["learned_overlap"] = {
+                            "score": score,
+                            "flagged": score >= OVERLAP_THRESHOLD,
+                        }
         self.index += 1
         return frame, {
             "objects": objects,
             "road": self.road,
             "risk": risk,
+            "learned_overlap_available": self.overlap_model is not None,
             "optical_flow": flow,
             "flow_vectors": flow_vectors,
             "semantic_mask": self.semantic_mask,

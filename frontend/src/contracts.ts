@@ -11,6 +11,7 @@ export type Actor = {
   mode_probabilities: number[];
   mode_entropy: number | null;
   relative_inverse_depth: number | null;
+  learned_overlap?: { score: number; flagged: boolean } | null;
   assessment: {
     direction: string;
     closing: string;
@@ -46,6 +47,7 @@ export type Frame = {
   depth_age_frames: number | null;
   events: Observation[];
   risk: Record<string, number> | null;
+  learned_overlap_available?: boolean;
   inference_ms: number;
   processing_fps: number;
   dropped_frames: number;
