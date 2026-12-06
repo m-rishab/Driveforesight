@@ -1,0 +1,13 @@
+{
+  "source": "data/raw/street.webm",
+  "profile": "lite",
+  "frames": 175,
+  "sample_fps": 5,
+  "median_ms": 28.225292000570334,
+  "p95_ms": 155.4566376056755,
+  "decode_inference_export_fps": 17.06875845763503,
+  "distinct_track_ids": 120,
+  "maximum_simultaneous_tracks": 16,
+  "road_mask_frames": 175,
+  "experimental_risk_frames": 164
+}

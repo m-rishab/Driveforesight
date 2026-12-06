@@ -1,0 +1,15 @@
+{
+  "name": "DriveForesight-IndiaBench",
+  "version": "0.1.0",
+  "required_fields": [
+    "scenario_category", "video_id", "source", "license",
+    "environmental_conditions", "traffic_density", "event_labels",
+    "calibration_available", "annotation_provenance", "source_group", "split"
+  ],
+  "scenario_categories": [
+    "unmarked_road", "motorcycle_interaction", "auto_rickshaw_interaction",
+    "dense_mixed_traffic", "pedestrian_crossing", "low_visibility"
+  ],
+  "splits": ["train", "validation", "test"],
+  "entries": []
+}

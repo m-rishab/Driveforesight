@@ -1,0 +1,18 @@
+{
+  "provenance": "mathematical simulation",
+  "device": "mps",
+  "train_seed": 12,
+  "evaluation_seed": 91,
+  "train_scenes": 32,
+  "evaluation_scenes": 128,
+  "loss": [
+    0.8415414690971375
+  ],
+  "minADE": 0.02771514654159546,
+  "minFDE": 0.07046160846948624,
+  "constant_velocity_ADE": 0.03195071592926979,
+  "constant_velocity_FDE": 0.08215896785259247,
+  "average_precision": 0.7675213430105439,
+  "auroc": 0.6760416666666667,
+  "brier": 0.23674246668815613
+}

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use DriveForesight AI, please cite this repository."
+title: "DriveForesight AI"
+type: software
+version: 0.1.0
+authors:
+  - name: "DriveForesight AI contributors"
+license: MIT

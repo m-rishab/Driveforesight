@@ -1,0 +1,15 @@
+.venv/
+.git/
+runtime/
+data/raw/
+notebooks/
+docs/
+artifacts/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+testing/**/*.png
+testing/**/*.json
+testing/**/*.md
+**/__pycache__/

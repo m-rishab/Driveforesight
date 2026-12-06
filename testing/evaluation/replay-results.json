@@ -1,0 +1,71 @@
+{
+  "manual_contact_interval_s": [
+    3.5,
+    3.6
+  ],
+  "matched_cut_in_observations": [
+    {
+      "time_s": 2.4,
+      "target_match_iou": 0.85,
+      "track": 34,
+      "assessment": {
+        "direction": "Little sideways movement",
+        "closing": "Closing",
+        "gap_m": [
+          5,
+          13
+        ],
+        "overlap": "possible",
+        "reason": "The gap is closing and this vehicle projects into the straight-ahead corridor.",
+        "motion_vector": null
+      }
+    },
+    {
+      "time_s": 3.2,
+      "target_match_iou": 0.91,
+      "track": 34,
+      "assessment": {
+        "direction": "Moving right in view",
+        "closing": "Closing",
+        "gap_m": [
+          2,
+          7
+        ],
+        "overlap": "possible",
+        "reason": "The gap is closing and this vehicle projects into the straight-ahead corridor.",
+        "motion_vector": [
+          0.13753621193078855,
+          0.1
+        ]
+      }
+    },
+    {
+      "time_s": 3.4,
+      "target_match_iou": 0.94,
+      "track": 34,
+      "assessment": {
+        "direction": "Moving right in view",
+        "closing": "Unknown",
+        "gap_m": null,
+        "overlap": "unclear",
+        "reason": "Vehicle is partly out of frame or too small to estimate a gap.",
+        "motion_vector": [
+          0.1590497622123131,
+          0.1
+        ]
+      }
+    }
+  ],
+  "first_flag_in_marked_frames_s": 2.4,
+  "lead_time_in_marked_frames_s": [
+    1.1,
+    1.2
+  ],
+  "lane_change_flagged_frames": 0,
+  "lane_change_total_frames": 50,
+  "late_start_stress_check": {
+    "seconds_removed_from_collision_clip": 3,
+    "pre_contact_sample_count": 3,
+    "pre_contact_flagged_frames": 0
+  }
+}

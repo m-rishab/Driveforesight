@@ -1,0 +1,45 @@
+{
+  "yolox_tiny.onnx": {
+    "source": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx",
+    "sha256": "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7",
+    "bytes": 20219662
+  },
+  "traffic.webm": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Traffic_on_bridge_at_night.webm",
+    "sha256": "d6a77ef780b7de1de06a6ef3fce017e1a9d79ed33170b6209abee5892f85c76d",
+    "bytes": 16794233
+  },
+  "street.webm": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
+    "sha256": "e5facb24baf755f0c1193999d823e99f6032661ad2bdef5cc28cc1cbbfde03e2",
+    "bytes": 26490572
+  },
+  "dota_train.json": {
+    "source": "https://raw.githubusercontent.com/MoonBlvd/Detection-of-Traffic-Anomaly/f8f603b8c06a946bc314752947ed480a4f33f82a/dataset/metadata_train.json",
+    "sha256": "1d8a7a6b90a15992a962a3cdf0c24cec2b88e2add6829581aae604c3f599b5d1",
+    "bytes": 696987
+  },
+  "dota_val.json": {
+    "source": "https://raw.githubusercontent.com/MoonBlvd/Detection-of-Traffic-Anomaly/f8f603b8c06a946bc314752947ed480a4f33f82a/dataset/metadata_val.json",
+    "sha256": "306ccc896ef6cc8a7c59ffe6dd668880153a7ee0b055c675f21c544c57748ea4",
+    "bytes": 295463
+  },
+  "segformer": {
+    "source": "https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+    "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+    "sha256": {
+      "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+      "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+      "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+    }
+  },
+  "depth": {
+    "source": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
+    "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "sha256": {
+      "config.json": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75",
+      "model.safetensors": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+      "preprocessor_config.json": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84"
+    }
+  }
+}

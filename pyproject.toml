@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driveforesight"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "torch", "torchvision", "opencv-python-headless", "numpy", "scipy",
+  "fastapi", "uvicorn[standard]", "python-multipart", "scikit-learn", "transformers"
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff", "nbformat", "nbclient", "ipykernel", "jupyterlab", "matplotlib"]
+datasets = ["kaggle"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff]
+extend-exclude = ["runtime"]
